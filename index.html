@@ -152,6 +152,129 @@
       transition: all .2s;
     }
 
+    
+/* ── ANNOUNCEMENTS & OPPORTUNITIES ── */
+
+.opportunity-section {
+    background: #ffffff;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 22px;
+    margin-bottom: 20px;
+    box-shadow: 0 3px 12px rgba(0,0,0,.06);
+}
+
+.opportunity-intro {
+    background: linear-gradient(135deg,#061a30,#1e56a0);
+    color: white;
+    padding: 22px;
+    border-radius: 11px;
+    margin-bottom: 20px;
+}
+
+.opportunity-intro h2 {
+    font-family: 'Poppins', sans-serif;
+    font-size: 1.15rem;
+    margin-bottom: 7px;
+}
+
+.opportunity-intro p {
+    font-size: .8rem;
+    line-height: 1.6;
+    color: #dbeafe;
+}
+
+.opportunity-card {
+    padding: 17px 19px;
+    border: 1px solid var(--border);
+    border-left: 5px solid var(--primary-light);
+    border-radius: 10px;
+    margin-bottom: 13px;
+    background: #fff;
+    transition: .2s;
+}
+
+.opportunity-card:hover {
+    box-shadow: 0 4px 14px rgba(0,0,0,.09);
+    transform: translateY(-2px);
+}
+
+.opportunity-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 10px;
+}
+
+.opportunity-tag {
+    font-size: .65rem;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 20px;
+}
+
+.tag-open {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.tag-proposal {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.tag-announcement {
+    background: #dbeafe;
+    color: #1e40af;
+}
+
+.opportunity-card h3 {
+    color: var(--primary);
+    font-family: 'Poppins', sans-serif;
+    font-size: .9rem;
+    margin-bottom: 7px;
+}
+
+.opportunity-card p {
+    color: var(--muted);
+    font-size: .77rem;
+    line-height: 1.65;
+}
+
+.opportunity-meta {
+    margin-top: 10px;
+    font-size: .7rem;
+    color: var(--muted);
+}
+
+.opportunity-action {
+    display: inline-flex;
+    margin-top: 12px;
+    padding: 7px 13px;
+    background: #eff6ff;
+    color: #1e40af;
+    border: 1px solid #bfdbfe;
+    border-radius: 7px;
+    font-size: .72rem;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.opportunity-action:hover {
+    background: #1e40af;
+    color: white;
+}
+
+.opportunity-empty {
+    padding: 15px;
+    text-align: center;
+    color: var(--muted);
+    font-size: .78rem;
+}
+
+
     .sidebar-social a:hover { background: #f4a261; color: #fff; }
 
     /* ── TOPBAR ── */
@@ -1146,6 +1269,113 @@
     </a>
   </div>
 </div>
+
+      
+<div class="opportunity-section">
+
+  <div class="card-title">
+    <i class="fas fa-bullhorn"
+       style="color:var(--primary-light)"></i>
+    Announcements & Research Opportunities
+  </div>
+
+  <div class="opportunity-intro">
+    <h2>
+      <i class="fas fa-lightbulb"></i>
+      Explore Research Opportunities
+    </h2>
+    <p>
+      Find current research projects, collaboration opportunities,
+      project proposals, student openings and academic announcements.
+    </p>
+  </div>
+
+  <!-- OPPORTUNITY 1 -->
+  <div class="opportunity-card"
+       style="border-left-color:#16a34a;">
+
+    <div class="opportunity-top">
+      <span class="opportunity-tag tag-open">
+        OPEN CALL
+      </span>
+      <span class="opportunity-meta">December 2026</span>
+    </div>
+
+    <h3>Research Project: Trustworthy AI and Formal Verification</h3>
+
+    <p>
+      Seeking motivated students interested in LLMs, formal methods,
+      program verification and trustworthy AI.
+    </p>
+
+    <div class="opportunity-meta">
+      <i class="fas fa-university"></i>
+      Department of Computer Science, Ashoka University
+    </div>
+
+    <a href="research-project.pdf"
+       target="_blank"
+       class="opportunity-action">
+      <i class="fas fa-file-pdf"></i>
+      Project Details
+    </a>
+  </div>
+
+  <!-- OPPORTUNITY 2 -->
+  <div class="opportunity-card"
+       style="border-left-color:#f59e0b;">
+
+    <div class="opportunity-top">
+      <span class="opportunity-tag tag-proposal">
+        PROJECT PROPOSAL
+      </span>
+      <span class="opportunity-meta">December 2026</span>
+    </div>
+
+    <h3>Call for Research Collaboration</h3>
+
+    <p>
+      Exploring research collaborations in AI-assisted software
+      engineering, program analysis and formal verification.
+    </p>
+
+    <a href="project-proposal.pdf"
+       target="_blank"
+       class="opportunity-action">
+      <i class="fas fa-file-pdf"></i>
+      View Project Proposal
+    </a>
+  </div>
+
+  <!-- OPPORTUNITY 3 -->
+  <div class="opportunity-card"
+       style="border-left-color:#1e56a0;">
+
+    <div class="opportunity-top">
+      <span class="opportunity-tag tag-announcement">
+        Announcement 
+      </span>
+      <span class="opportunity-meta">December 2026</span>
+    </div>
+
+    <h3>Position Open</h3>
+
+    <p>
+       Seeking a motivated candidate with a strong background in
+        Formal Methods and Software Engineering to work on research
+        involving formal verification, program analysis, software
+        correctness, and AI-assisted software engineering.
+    </p>
+
+    <a href="mailto:soumyadip.bandyopadhyay@ashoka.edu.in"
+       class="opportunity-action">
+      <i class="fas fa-envelope"></i>
+      Contact
+    </a>
+  </div>
+
+</div>
+
 
     </section>
 

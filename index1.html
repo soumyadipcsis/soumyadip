@@ -1,0 +1,1451 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dr. Soumyadip Bandyopadhyay</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      font-family: 'Inter', sans-serif;
+    }
+
+    :root {
+      --sidebar-w: 260px;
+      --topbar-h: 56px;
+      --primary: #0f2744;
+      --primary-light: #1e56a0;
+      --accent: #e63946;
+      --accent2: #f4a261;
+      --bg: #f0f4f8;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --gold: #f59e0b;
+      --tag-bg: #dbeafe;
+      --tag-txt: #1e40af;
+    }
+
+    /* ── LAYOUT SHELL ── */
+    #app {
+      display: grid;
+      grid-template-columns: var(--sidebar-w) 1fr;
+      grid-template-rows: var(--topbar-h) 1fr auto;
+      grid-template-areas:
+        "sidebar topbar"
+        "sidebar main"
+        "sidebar footer";
+      width: 100vw;
+      height: 100vh;
+    }
+
+    /* ── SIDEBAR ── */
+    #sidebar {
+      grid-area: sidebar;
+      background: linear-gradient(180deg,#061a30 0%,#0f2744 45%,#1a3d6b 100%);
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      overflow-y: auto;
+      overflow-x: hidden;
+    }
+
+    #sidebar::-webkit-scrollbar { width: 4px; }
+    #sidebar::-webkit-scrollbar-thumb { background: rgba(255,255,255,.2); border-radius: 2px; }
+
+    .profile-area {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 28px 16px 20px;
+      border-bottom: 1px solid rgba(255,255,255,.1);
+    }
+
+    .avatar-ring {
+      width: 96px; height: 96px;
+      border-radius: 50%;
+      padding: 3px;
+      background: linear-gradient(135deg, #f4a261, #e63946);
+      margin-bottom: 12px;
+      box-shadow: 0 6px 20px rgba(0,0,0,.4);
+    }
+
+    .avatar-ring img {
+      width: 100%; height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid #061a30;
+      display: block;
+    }
+
+    .pname {
+      font-family: 'Poppins', sans-serif;
+      font-size: .92rem;
+      font-weight: 700;
+      text-align: center;
+      line-height: 1.3;
+      color: #fff;
+    }
+
+    .ptitle {
+      font-size: .68rem;
+      color: #93c5fd;
+      margin-top: 3px;
+      text-align: center;
+    }
+
+    .porg {
+      font-size: .68rem;
+      color: #f4a261;
+      font-weight: 600;
+      margin-top: 3px;
+      text-align: center;
+    }
+
+    nav { flex: 1; padding: 10px 0; }
+
+    nav a {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 20px;
+      font-size: .8rem;
+      font-weight: 500;
+      color: rgba(255,255,255,.7);
+      text-decoration: none;
+      cursor: pointer;
+      border-left: 3px solid transparent;
+      transition: all .2s;
+      white-space: nowrap;
+    }
+
+    nav a i { width: 16px; font-size: .8rem; }
+
+    nav a:hover { color: #fff; background: rgba(255,255,255,.07); border-left-color: #f4a261; }
+    nav a.active { color: #fff; background: rgba(255,255,255,.12); border-left-color: #e63946; font-weight: 600; }
+    nav a.active i { color: #f4a261; }
+
+    .sidebar-social {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      padding: 14px 16px 18px;
+      border-top: 1px solid rgba(255,255,255,.1);
+    }
+
+    .sidebar-social a {
+      width: 30px; height: 30px;
+      border-radius: 50%;
+      background: rgba(255,255,255,.1);
+      display: flex; align-items: center; justify-content: center;
+      color: rgba(255,255,255,.7);
+      text-decoration: none;
+      font-size: .75rem;
+      transition: all .2s;
+    }
+
+    
+/* ── ANNOUNCEMENTS & OPPORTUNITIES ── */
+
+.opportunity-section {
+    background: #ffffff;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 22px;
+    margin-bottom: 20px;
+    box-shadow: 0 3px 12px rgba(0,0,0,.06);
+}
+
+.opportunity-intro {
+    background: linear-gradient(135deg,#061a30,#1e56a0);
+    color: white;
+    padding: 22px;
+    border-radius: 11px;
+    margin-bottom: 20px;
+}
+
+.opportunity-intro h2 {
+    font-family: 'Poppins', sans-serif;
+    font-size: 1.15rem;
+    margin-bottom: 7px;
+}
+
+.opportunity-intro p {
+    font-size: .8rem;
+    line-height: 1.6;
+    color: #dbeafe;
+}
+
+.opportunity-card {
+    padding: 17px 19px;
+    border: 1px solid var(--border);
+    border-left: 5px solid var(--primary-light);
+    border-radius: 10px;
+    margin-bottom: 13px;
+    background: #fff;
+    transition: .2s;
+}
+
+.opportunity-card:hover {
+    box-shadow: 0 4px 14px rgba(0,0,0,.09);
+    transform: translateY(-2px);
+}
+
+.opportunity-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 10px;
+}
+
+.opportunity-tag {
+    font-size: .65rem;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 20px;
+}
+
+.tag-open {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.tag-proposal {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.tag-announcement {
+    background: #dbeafe;
+    color: #1e40af;
+}
+
+.opportunity-card h3 {
+    color: var(--primary);
+    font-family: 'Poppins', sans-serif;
+    font-size: .9rem;
+    margin-bottom: 7px;
+}
+
+.opportunity-card p {
+    color: var(--muted);
+    font-size: .77rem;
+    line-height: 1.65;
+}
+
+.opportunity-meta {
+    margin-top: 10px;
+    font-size: .7rem;
+    color: var(--muted);
+}
+
+.opportunity-action {
+    display: inline-flex;
+    margin-top: 12px;
+    padding: 7px 13px;
+    background: #eff6ff;
+    color: #1e40af;
+    border: 1px solid #bfdbfe;
+    border-radius: 7px;
+    font-size: .72rem;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.opportunity-action:hover {
+    background: #1e40af;
+    color: white;
+}
+
+.opportunity-empty {
+    padding: 15px;
+    text-align: center;
+    color: var(--muted);
+    font-size: .78rem;
+}
+
+
+    
+
+    /* ── ANNOUNCEMENTS PAGE ── */
+    .announcement-nav { position:relative; }
+    .nav-new { margin-left:auto;padding:2px 7px;border-radius:12px;background:#e63946;color:#fff;font-size:.55rem;font-weight:800;letter-spacing:.5px; }
+    .announcement-heading { display:flex;align-items:center;gap:15px;margin:2px 0 22px; }
+    .announcement-heading-icon { width:48px;height:48px;flex-shrink:0;display:flex;align-items:center;justify-content:center;border-radius:13px;color:#fff;font-size:1.15rem;background:linear-gradient(135deg,#1e56a0,#061a30);box-shadow:0 5px 14px rgba(15,39,68,.18); }
+    .announcement-eyebrow { color:var(--primary-light);font-size:.62rem;font-weight:800;letter-spacing:1.4px;margin-bottom:3px; }
+    .announcement-heading h2 { color:var(--primary);font:700 1.25rem 'Poppins',sans-serif;margin-bottom:3px; }
+    .announcement-heading p { color:var(--muted);font-size:.78rem;line-height:1.5; }
+    .announcement-feature { position:relative;overflow:hidden;background:#fff;border:1px solid #dbe5f0;border-radius:16px;box-shadow:0 5px 22px rgba(15,39,68,.07);margin-bottom:17px; }
+    .announcement-feature::before { content:"";position:absolute;top:0;left:0;right:0;height:5px;background:linear-gradient(90deg,#e63946,#f4a261,#1e56a0); }
+    .announcement-feature-top { display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;padding:22px 25px 0; }
+    .announcement-status { display:inline-flex;align-items:center;gap:7px;color:#166534;background:#dcfce7;padding:6px 11px;border-radius:20px;font-size:.63rem;font-weight:800;letter-spacing:.5px; }
+    .status-dot { width:7px;height:7px;border-radius:50%;background:#16a34a;box-shadow:0 0 0 3px rgba(22,163,74,.13); }
+    .announcement-date { color:var(--muted);font-size:.68rem;font-weight:600; }
+    .announcement-feature-body { display:flex;align-items:center;justify-content:space-between;gap:20px;padding:18px 25px 20px; }
+    .announcement-feature-copy { min-width:0; }
+    .announcement-kicker { color:#1e56a0;font-size:.62rem;font-weight:800;letter-spacing:1.1px;margin-bottom:7px; }
+    .announcement-feature h3 { color:var(--primary);font:700 1.22rem 'Poppins',sans-serif;line-height:1.35;margin-bottom:10px; }
+    .announcement-lead { color:#475569;font-size:.83rem;line-height:1.75;max-width:760px; }
+    .announcement-lead strong { color:var(--primary); }
+    .announcement-side-icon { width:88px;height:88px;flex-shrink:0;display:flex;align-items:center;justify-content:center;border-radius:22px;background:linear-gradient(145deg,#eff6ff,#dbeafe);color:#1e56a0;font-size:2.25rem; }
+    .announcement-tags { display:flex;flex-wrap:wrap;gap:8px;margin-top:15px; }
+    .announcement-tags span { display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border-radius:7px;background:#f1f5f9;border:1px solid #e2e8f0;color:#334155;font-size:.68rem;font-weight:600; }
+    .announcement-tags i { color:#16a34a; }
+    .announcement-details { display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding:0 25px 22px; }
+    .announcement-detail { display:flex;align-items:flex-start;gap:10px;padding:13px;background:#f8fafc;border:1px solid #e8eef5;border-radius:10px; }
+    .announcement-detail > i { color:#1e56a0;font-size:.95rem;margin-top:2px;flex-shrink:0; }
+    .announcement-detail strong { display:block;color:var(--primary);font-size:.7rem;margin-bottom:4px; }
+    .announcement-detail span { display:block;color:var(--muted);font-size:.68rem;line-height:1.55; }
+    .announcement-footer { display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;padding:15px 25px;background:#f8fafc;border-top:1px solid #e8eef5; }
+    .announcement-affiliation { display:flex;align-items:center;gap:8px;color:#475569;font-size:.7rem;font-weight:600; }
+    .announcement-affiliation i { color:#1e56a0; }
+    .announcement-apply { display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:8px;background:linear-gradient(135deg,#1e56a0,#0f2744);color:#fff;text-decoration:none;font-size:.72rem;font-weight:700;box-shadow:0 3px 9px rgba(30,86,160,.2);transition:transform .2s,box-shadow .2s; }
+    .announcement-apply:hover { transform:translateY(-2px);box-shadow:0 6px 14px rgba(30,86,160,.25); }
+    .announcement-note { display:flex;align-items:flex-start;gap:12px;padding:16px 18px;margin-bottom:16px;border:1px solid #bfdbfe;border-radius:11px;background:#eff6ff;color:#1e3a8a; }
+    .announcement-note > i { margin-top:2px;font-size:1rem;color:#1e56a0; }
+    .announcement-note strong { display:block;font-size:.76rem;margin-bottom:4px; }
+    .announcement-note p { color:#475569;font-size:.73rem;line-height:1.6; }
+    .announcement-note a { color:#1e56a0;font-weight:700;text-decoration:none; }
+    .announcement-note a:hover { text-decoration:underline; }
+    .announcement-bottom { display:flex;align-items:center;gap:9px;color:#64748b;font-size:.7rem;padding:7px 2px 14px; }
+    .announcement-bottom i { color:#f59e0b; }
+    @media(max-width:900px) { .announcement-details { grid-template-columns:1fr; } }
+    @media(max-width:768px) {
+      .announcement-heading { align-items:flex-start; }
+      .announcement-feature-top { padding:18px 17px 0; }
+      .announcement-feature-body { padding:15px 17px 18px; }
+      .announcement-feature h3 { font-size:1.02rem; }
+      .announcement-side-icon { width:58px;height:58px;font-size:1.5rem;border-radius:15px; }
+      .announcement-details { padding:0 17px 17px; }
+      .announcement-footer { padding:14px 17px; }
+      .announcement-affiliation { line-height:1.5; }
+    }
+    @media(max-width:480px) {
+      .announcement-side-icon { display:none; }
+      .announcement-heading h2 { font-size:1.08rem; }
+      .announcement-heading p { font-size:.72rem; }
+      .announcement-feature h3 { font-size:.96rem; }
+      .announcement-lead { font-size:.76rem; }
+      .announcement-apply { width:100%;justify-content:center; }
+    }
+
+.sidebar-social a:hover { background: #f4a261; color: #fff; }
+
+    /* ── TOPBAR ── */
+    #topbar {
+      grid-area: topbar;
+      background: #fff;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      padding: 0 28px;
+      box-shadow: 0 1px 5px rgba(0,0,0,.06);
+    }
+
+    #topbar .tb-title {
+      font-family: 'Poppins', sans-serif;
+      font-size: .95rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    #topbar .tb-sub { font-size: .72rem; color: var(--muted); margin-left: 8px; }
+
+    #topbar .tb-badge {
+      margin-left: auto;
+      background: #dbeafe;
+      color: #1e40af;
+      font-size: .68rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 20px;
+    }
+
+    /* ── MAIN ── */
+    #main {
+      grid-area: main;
+      overflow-y: auto;
+      overflow-x: hidden;
+      background: var(--bg);
+      padding: 24px 28px;
+      width: 100%;
+    }
+
+    #main::-webkit-scrollbar { width: 6px; }
+    #main::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 3px; }
+
+    /* ── FOOTER ── */
+    #footer {
+      grid-area: footer;
+      background: #fff;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      font-size: .72rem;
+      color: var(--muted);
+      padding: 10px;
+    }
+
+    /* ── SECTIONS ── */
+    section { display: none; width: 100%; }
+    section.active { display: block; animation: fadeIn .3s ease; }
+
+    @keyframes fadeIn {
+      from { opacity:0; transform:translateY(6px); }
+      to   { opacity:1; transform:translateY(0); }
+    }
+
+    /* ── CARD ── */
+    .card {
+      background: var(--card);
+      border-radius: 14px;
+      padding: 22px 24px;
+      box-shadow: 0 2px 10px rgba(0,0,0,.06);
+      border: 1px solid var(--border);
+      margin-bottom: 20px;
+      width: 100%;
+    }
+
+    .card-title {
+      font-family: 'Poppins', sans-serif;
+      font-size: .9rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid var(--border);
+    }
+
+    /* ── SECTION HEADER ── */
+    .sh {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .sh-icon {
+      width: 36px; height: 36px;
+      background: linear-gradient(135deg,var(--primary-light),var(--primary));
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      color: #fff;
+      font-size: .85rem;
+    }
+
+    .sh h2 {
+      font-family: 'Poppins', sans-serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    /* ── ABOUT HERO ── */
+    .hero {
+      background: linear-gradient(135deg,#061a30 0%,#1a3d6b 100%);
+      border-radius: 14px;
+      padding: 26px;
+      color: #fff;
+      display: flex;
+      gap: 20px;
+      align-items: center;
+      margin-bottom: 20px;
+      width: 100%;
+    }
+
+    .hero img {
+      width: 82px; height: 82px;
+      border-radius: 50%;
+      border: 3px solid rgba(255,255,255,.3);
+      object-fit: cover;
+      flex-shrink: 0;
+    }
+
+    .hero h2 { font-family:'Poppins',sans-serif; font-size:1.1rem; font-weight:700; margin-bottom:4px; }
+    .hero p { font-size:.78rem; color:rgba(255,255,255,.75); line-height:1.6; margin:0; }
+
+    .chips { display:flex; flex-wrap:wrap; gap:7px; margin-top:10px; }
+    .chip {
+      background:rgba(255,255,255,.15);
+      border:1px solid rgba(255,255,255,.25);
+      color:#fff;
+      font-size:.67rem;
+      padding:3px 10px;
+      border-radius:20px;
+      font-weight:500;
+    }
+
+    .about-body p { font-size:.85rem; line-height:1.75; color:var(--text); margin-bottom:13px; }
+
+    /* ── CONTACT GRID ── */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 12px;
+    }
+
+    .ci {
+      display:flex; align-items:center; gap:12px;
+      padding:13px 15px;
+      background:var(--bg);
+      border-radius:10px;
+      border:1px solid var(--border);
+      overflow:hidden;
+      min-width:0;
+    }
+
+    .ci-icon {
+      width:34px; height:34px;
+      border-radius:8px;
+      background:linear-gradient(135deg,var(--primary-light),var(--primary));
+      color:#fff;
+      display:flex; align-items:center; justify-content:center;
+      font-size:.8rem; flex-shrink:0;
+    }
+
+    .ci-lbl { font-size:.63rem; color:var(--muted); font-weight:600; text-transform:uppercase; letter-spacing:.5px; }
+    .ci-val { font-size:.8rem; font-weight:600; color:var(--text); }
+    .ci-val a { color:var(--primary-light); text-decoration:none; }
+    .ci-val a:hover { text-decoration:underline; }
+
+    .resume-btn {
+      display:inline-flex; align-items:center; gap:8px;
+      background:linear-gradient(135deg,#e63946,#c1121f);
+      color:#fff;
+      padding:9px 20px;
+      border-radius:8px;
+      text-decoration:none;
+      font-size:.8rem; font-weight:600;
+      margin-top:16px;
+      box-shadow:0 4px 12px rgba(230,57,70,.3);
+      transition:all .2s;
+    }
+
+    .resume-btn:hover { transform:translateY(-2px); box-shadow:0 6px 16px rgba(230,57,70,.4); }
+
+    /* ── TIMELINE ── */
+    .timeline { position:relative; padding-left:26px; }
+    .timeline::before {
+      content:''; position:absolute;
+      left:7px; top:0; bottom:0;
+      width:2px;
+      background:linear-gradient(to bottom,var(--primary-light),var(--border));
+    }
+
+    .ti {
+      position:relative;
+      background:#fff;
+      border:1px solid var(--border);
+      border-radius:10px;
+      padding:14px 16px;
+      margin-bottom:14px;
+      box-shadow:0 1px 4px rgba(0,0,0,.04);
+    }
+
+    .ti::before {
+      content:''; position:absolute;
+      left:-22px; top:16px;
+      width:11px; height:11px;
+      border-radius:50%;
+      background:var(--primary-light);
+      border:2px solid #fff;
+      box-shadow:0 0 0 2px var(--primary-light);
+    }
+
+    .ti.cur::before { background:var(--accent); box-shadow:0 0 0 2px var(--accent); }
+    .ti-org { font-weight:700; font-size:.85rem; color:var(--primary); }
+    .ti-role { font-size:.77rem; color:var(--muted); margin:2px 0 5px; }
+    .ti-period {
+      display:inline-flex; align-items:center; gap:4px;
+      font-size:.67rem; font-weight:700;
+      background:var(--tag-bg); color:var(--tag-txt);
+      padding:2px 8px; border-radius:20px;
+    }
+
+    /* ── EDU CARD ── */
+    .edu-card {
+      background:#fff;
+      border-radius:10px;
+      padding:16px 18px;
+      border:1px solid var(--border);
+      border-left:4px solid var(--primary-light);
+      margin-bottom:12px;
+    }
+
+    .edu-badge {
+      display:inline-block;
+      background:#f0fdf4; color:#166534;
+      font-size:.65rem; font-weight:700;
+      padding:2px 8px; border-radius:20px;
+      margin-bottom:5px;
+    }
+
+    .edu-card h4 { font-size:.88rem; font-weight:700; color:var(--primary); margin-bottom:3px; }
+    .edu-card p { font-size:.78rem; color:var(--muted); margin:0; line-height:1.5; }
+
+    /* ── TAGS ── */
+    .tags { display:flex; flex-wrap:wrap; gap:9px; }
+
+    .tag {
+      background:var(--tag-bg); color:var(--tag-txt);
+      font-size:.76rem; font-weight:600;
+      padding:6px 14px; border-radius:20px;
+      border:1px solid #bfdbfe;
+      transition:all .2s; cursor:default;
+    }
+
+    .tag:hover { background:var(--primary-light); color:#fff; transform:translateY(-2px); }
+
+    /* ── PROJECT CARD ── */
+    .proj {
+      background:#fff;
+      border-radius:10px;
+      padding:16px 18px;
+      border:1px solid var(--border);
+      margin-bottom:12px;
+      transition:box-shadow .2s;
+    }
+
+    .proj:hover { box-shadow:0 4px 14px rgba(0,0,0,.09); }
+    .proj h4 { font-size:.85rem; font-weight:700; color:var(--primary); margin-bottom:7px; display:flex; align-items:center; gap:7px; }
+
+    .pmeta { display:flex; flex-wrap:wrap; gap:7px; margin-bottom:8px; }
+
+    .badge {
+      font-size:.65rem; font-weight:700;
+      padding:2px 8px; border-radius:20px;
+    }
+
+    .b-blue   { background:#dbeafe; color:#1e40af; }
+    .b-green  { background:#d1fae5; color:#065f46; }
+    .b-orange { background:#ffedd5; color:#9a3412; }
+    .b-purple { background:#ede9fe; color:#5b21b6; }
+
+    .proj ul { padding-left:16px; }
+    .proj ul li { font-size:.78rem; color:var(--muted); line-height:1.65; }
+
+    /* ── PUBLICATIONS ── */
+    .pub {
+      background:#fff;
+      border-radius:9px;
+      padding:12px 15px;
+      margin-bottom:9px;
+      border:1px solid var(--border);
+      border-left:3px solid var(--primary-light);
+      font-size:.8rem;
+      line-height:1.65;
+      color:var(--text);
+      transition:box-shadow .2s;
+    }
+
+    .pub:hover { box-shadow:0 3px 10px rgba(0,0,0,.08); }
+
+    .pnum {
+      display:inline-flex; align-items:center; justify-content:center;
+      width:20px; height:20px;
+      background:var(--primary);
+      color:#fff; font-size:.62rem; font-weight:700;
+      border-radius:50%; margin-right:7px;
+      vertical-align:middle;
+      flex-shrink:0;
+    }
+
+    .vbadge {
+      display:inline-block;
+      font-size:.65rem; font-weight:700;
+      padding:1px 6px; border-radius:4px;
+      margin-left:4px; vertical-align:middle;
+    }
+
+    .v-astar { background:#fef3c7; color:#92400e; }
+    .v-a     { background:#dbeafe; color:#1e40af; }
+    .v-b     { background:#f0fdf4; color:#166534; }
+
+    .pub-sec {
+      font-family:'Poppins',sans-serif;
+      font-size:.88rem; font-weight:700;
+      color:var(--primary);
+      margin:20px 0 10px;
+      display:flex; align-items:center; gap:8px;
+    }
+
+    .cnt { background:var(--primary); color:#fff; font-size:.63rem; padding:2px 7px; border-radius:20px; }
+
+    .scholar-links { display:flex; gap:10px; flex-wrap:wrap; margin-top:14px; }
+
+    .sch-btn {
+      display:inline-flex; align-items:center; gap:7px;
+      padding:8px 16px;
+      border-radius:7px;
+      font-size:.77rem; font-weight:600;
+      text-decoration:none;
+      transition:all .2s;
+    }
+
+    .btn-dblp    { background:#dbeafe; color:#1e40af; border:1px solid #bfdbfe; }
+    .btn-scholar { background:#fef3c7; color:#92400e; border:1px solid #fde68a; }
+    .btn-dblp:hover    { background:#1e40af; color:#fff; }
+    .btn-scholar:hover { background:#92400e; color:#fff; }
+
+    /* ── TALK ITEM ── */
+    .talk {
+      display:flex; gap:12px; align-items:flex-start;
+      background:#fff;
+      border-radius:9px;
+      padding:13px 15px;
+      border:1px solid var(--border);
+      margin-bottom:9px;
+      transition:box-shadow .2s;
+    }
+
+    .talk:hover { box-shadow:0 3px 10px rgba(0,0,0,.08); }
+
+    .tnum {
+      width:26px; height:26px;
+      border-radius:50%;
+      background:linear-gradient(135deg,var(--primary-light),var(--primary));
+      color:#fff; font-size:.67rem; font-weight:700;
+      display:flex; align-items:center; justify-content:center;
+      flex-shrink:0; margin-top:1px;
+    }
+
+    .ttxt { font-size:.8rem; line-height:1.6; color:var(--text); }
+    .ttxt strong { color:var(--primary); }
+
+    /* ── TOOL CARD ── */
+    .tool {
+      display:flex; align-items:center; gap:14px;
+      background:#fff;
+      border-radius:10px;
+      padding:15px 18px;
+      border:1px solid var(--border);
+      margin-bottom:11px;
+      transition:box-shadow .2s, transform .2s;
+    }
+
+    .tool:hover { box-shadow:0 4px 14px rgba(0,0,0,.09); transform:translateY(-2px); }
+
+    .tool-ic {
+      width:42px; height:42px;
+      border-radius:9px;
+      background:linear-gradient(135deg,var(--primary-light),var(--primary));
+      color:#fff; font-size:1rem;
+      display:flex; align-items:center; justify-content:center;
+      flex-shrink:0;
+    }
+
+    .tool-name { font-weight:700; font-size:.87rem; color:var(--primary); text-decoration:none; }
+    .tool-name:hover { text-decoration:underline; }
+    .tool-desc { font-size:.75rem; color:var(--muted); margin-top:2px; }
+
+    .gh-btn {
+      margin-left:auto;
+      display:flex; align-items:center; gap:5px;
+      font-size:.7rem; color:var(--muted);
+      background:var(--bg); padding:4px 10px;
+      border-radius:6px; text-decoration:none;
+      border:1px solid var(--border); flex-shrink:0;
+      transition:all .2s;
+    }
+
+    .gh-btn:hover { background:#0f2744; color:#fff; }
+
+    /* ── VIDEO ── */
+    .vcard {
+      display:flex; align-items:center;
+      background:#fff;
+      border-radius:10px;
+      overflow:hidden;
+      border:1px solid var(--border);
+      margin-bottom:11px;
+      text-decoration:none;
+      transition:box-shadow .2s;
+    }
+
+    .vcard:hover { box-shadow:0 4px 14px rgba(0,0,0,.09); }
+
+    .vthumb {
+      width:76px; height:56px;
+      background:linear-gradient(135deg,#e63946,#c1121f);
+      display:flex; align-items:center; justify-content:center;
+      color:#fff; font-size:1.4rem; flex-shrink:0;
+    }
+
+    .vinfo { padding:10px 15px; }
+    .vtitle { font-size:.83rem; font-weight:600; color:var(--primary); }
+    .vsub   { font-size:.7rem; color:var(--muted); margin-top:2px; }
+
+    /* ── AWARDS ── */
+    .award {
+      display:flex; align-items:center; gap:12px;
+      background:#fff;
+      border-radius:9px;
+      padding:13px 15px;
+      border:1px solid var(--border);
+      margin-bottom:9px;
+      transition:box-shadow .2s;
+    }
+
+    .award:hover { box-shadow:0 3px 10px rgba(0,0,0,.08); }
+
+    .award-ic {
+      width:34px; height:34px;
+      border-radius:8px;
+      background:linear-gradient(135deg,#f59e0b,#d97706);
+      color:#fff; font-size:.85rem;
+      display:flex; align-items:center; justify-content:center;
+      flex-shrink:0;
+    }
+
+    .award-txt { font-size:.83rem; font-weight:500; color:var(--text); }
+
+    /* ── ACTIVITY GRID ── */
+    .act-grid {
+      display:grid;
+      grid-template-columns:repeat(auto-fill,minmax(240px,1fr));
+      gap:14px;
+    }
+
+    .act-card {
+      background:#fff;
+      border-radius:12px;
+      padding:16px 18px;
+      border:1px solid var(--border);
+    }
+
+    .act-card h4 {
+      font-size:.83rem; font-weight:700;
+      color:var(--primary);
+      margin-bottom:9px;
+      display:flex; align-items:center; gap:7px;
+    }
+
+    .act-card ul { padding-left:16px; }
+    .act-card ul li { font-size:.78rem; color:var(--muted); line-height:1.7; }
+    .act-card ul li a { color:var(--primary-light); text-decoration:none; }
+    .act-card ul li a:hover { text-decoration:underline; }
+
+    /* ── TEACHING ── */
+    .course-hero {
+      background: linear-gradient(135deg,#0f2744 0%,#1e56a0 100%);
+      border-radius:14px; padding:22px 24px; color:#fff; margin-bottom:20px;
+      display:flex; align-items:center; gap:16px;
+    }
+    .course-icon {
+      width:52px; height:52px; border-radius:12px; background:rgba(255,255,255,.14);
+      display:flex; align-items:center; justify-content:center; font-size:1.3rem; flex-shrink:0;
+    }
+    .course-hero h3 { font-family:'Poppins',sans-serif; font-size:1.05rem; margin-bottom:4px; }
+    .course-hero p { font-size:.76rem; color:rgba(255,255,255,.78); line-height:1.5; }
+    .course-meta { display:flex; flex-wrap:wrap; gap:7px; margin-top:9px; }
+    .course-meta span { background:rgba(255,255,255,.14); border:1px solid rgba(255,255,255,.2); padding:3px 9px; border-radius:20px; font-size:.64rem; }
+    .lecture-grid { display:grid; grid-template-columns:repeat(3,minmax(280px,1fr)); gap:13px; }
+    .lecture { background:#fff; border:1px solid var(--border); border-radius:11px; padding:15px 16px; transition:.2s; }
+    .lecture:hover { box-shadow:0 4px 14px rgba(0,0,0,.08); transform:translateY(-1px); }
+    .lecture-head { display:flex; align-items:flex-start; gap:10px; margin-bottom:9px; }
+    .lecture-num { width:30px; height:30px; border-radius:8px; background:linear-gradient(135deg,var(--primary-light),var(--primary)); color:#fff; display:flex; align-items:center; justify-content:center; font-size:.68rem; font-weight:700; flex-shrink:0; }
+    .lecture h4 { font-size:.84rem; color:var(--primary); margin-bottom:2px; }
+    .lecture-date { font-size:.64rem; color:var(--muted); }
+    .lecture p { font-size:.73rem; color:var(--muted); line-height:1.55; margin-bottom:11px; }
+    .resource-row { display:flex; flex-wrap:wrap; gap:7px; }
+    .resource-btn { display:inline-flex; align-items:center; gap:5px; padding:6px 9px; border-radius:7px; font-size:.66rem; font-weight:700; text-decoration:none; border:1px solid var(--border); }
+    .slide-btn { background:#eff6ff; color:#1e40af; border-color:#bfdbfe; }
+    .read-btn { background:#f0fdf4; color:#166534; border-color:#bbf7d0; }
+    .resource-btn:hover { filter:brightness(.96); transform:translateY(-1px); }
+    .course-note { background:#fffbeb; border:1px solid #fde68a; border-radius:10px; padding:12px 14px; font-size:.73rem; color:#92400e; line-height:1.55; }
+    .week-title { font-family:'Poppins',sans-serif; color:var(--primary); font-size:.86rem; margin:18px 0 10px; }
+
+    /* ── RESPONSIVE ── */
+    @media(max-width:768px){
+      :root { --sidebar-w: 0px; --topbar-h: auto; }
+
+      #app {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto auto 1fr auto;
+        grid-template-areas:
+          "topbar"
+          "sidebar"
+          "main"
+          "footer";
+        height: auto;
+        min-height: 100vh;
+        overflow: auto;
+      }
+
+      html, body { overflow: auto; }
+
+      #sidebar {
+        flex-direction: row;
+        flex-wrap: wrap;
+        height: auto;
+        padding: 6px 0;
+        overflow: visible;
+      }
+
+      .profile-area, .sidebar-social { display:none; }
+
+      nav { display:flex; flex-wrap:wrap; padding:0; }
+      nav a {
+        flex:1 1 auto;
+        padding:9px 6px;
+        font-size:.7rem;
+        text-align:center;
+        justify-content:center;
+        flex-direction:column;
+        gap:3px;
+        border-left:none;
+        border-bottom:3px solid transparent;
+      }
+      nav a.active { border-bottom-color:var(--accent); border-left-color:transparent; }
+
+      #main { padding:16px; }
+      .hero { flex-direction:column; text-align:center; }
+      .chips { justify-content:center; }
+      #topbar .tb-badge { display:none; }
+    }
+  </style>
+</head>
+<body>
+<div id="app">
+
+  <!-- SIDEBAR -->
+  <aside id="sidebar">
+    <div class="profile-area">
+      <div class="avatar-ring">
+        <img src="sb_PIC.jpg" alt="Dr. Soumyadip Bandyopadhyay" />
+      </div>
+      <div class="pname">Dr. Soumyadip Bandyopadhyay</div>
+      <div class="ptitle">Assistant Professor</div>
+      <div class="porg">🏢 Ashoka University</div>
+    </div>
+
+    <nav>
+      <a class="mi active announcement-nav" data-target="announcements">
+        <i class="fas fa-bullhorn"></i> Announcements
+        <span class="nav-new">NEW</span>
+      </a>
+      <a class="mi" data-target="aboutme"><i class="fas fa-user"></i> About Me</a>
+      <a class="mi" data-target="education"><i class="fas fa-graduation-cap"></i> Education & Experience</a>
+      <a class="mi" data-target="research"><i class="fas fa-flask"></i> Research & Projects</a>
+      <a class="mi" data-target="researchshowcase"><i class="fas fa-book-open"></i> Publications</a>
+      <a class="mi" data-target="tools"><i class="fas fa-tools"></i> Tools & Talks</a>
+      <a class="mi" data-target="honours"><i class="fas fa-trophy"></i> Achievements</a>
+      <a class="mi" data-target="teaching"><i class="fas fa-chalkboard-teacher"></i> Teaching</a>
+    </nav>
+
+    <div class="sidebar-social">
+      <a href="https://scholar.google.co.in/citations?user=P_crwNgAAAAJ&hl=en" target="_blank" title="Google Scholar"><i class="fas fa-graduation-cap"></i></a>
+      <a href="https://dblp.org/pid/48/8657.html" target="_blank" title="DBLP"><i class="fas fa-database"></i></a>
+      <a href="mailto:soumyadip.bandyopadhyay@ashoka.edu.in" title="Email"><i class="fas fa-envelope"></i></a>
+      <a href="https://github.com/soumyadipcsis" target="_blank" title="GitHub"><i class="fab fa-github"></i></a>
+    </div>
+  </aside>
+
+  <!-- TOPBAR -->
+  <header id="topbar">
+    <div>
+      <span class="tb-title" id="tb-title">Announcements</span>
+      <span class="tb-sub">— Dr. Soumyadip Bandyopadhyay</span>
+    </div>
+    <span class="tb-badge">🇮🇳 Ashoka University · India</span>
+  </header>
+
+  <!-- MAIN -->
+  <main id="main">
+
+    <!-- ANNOUNCEMENTS -->
+    <section id="announcements" class="active">
+      <div class="announcement-heading">
+        <div class="announcement-heading-icon"><i class="fas fa-bullhorn"></i></div>
+        <div>
+          <div class="announcement-eyebrow">NEWS · OPPORTUNITIES · COLLABORATIONS</div>
+          <h2>Announcements</h2>
+          <p>Research opportunities and academic updates from the Department of Computer Science.</p>
+        </div>
+      </div>
+
+      <div class="announcement-feature">
+        <div class="announcement-feature-top">
+          <span class="announcement-status"><span class="status-dot"></span> OPEN POSITION</span>
+          <span class="announcement-date">December 2026</span>
+        </div>
+        <div class="announcement-feature-body">
+          <div class="announcement-feature-copy">
+            <div class="announcement-kicker">RESEARCH OPPORTUNITY</div>
+            <h3>Candidate in Formal Methods &amp; Software Engineering</h3>
+            <p class="announcement-lead">
+              I am looking for a motivated candidate with a strong interest in
+              <strong>Formal Methods</strong> and <strong>Software Engineering</strong>
+              to contribute to ongoing research projects.
+            </p>
+            <div class="announcement-tags">
+              <span><i class="fas fa-check-circle"></i> Formal Methods</span>
+              <span><i class="fas fa-check-circle"></i> Software Engineering</span>
+              <span><i class="fas fa-check-circle"></i> Program Verification</span>
+            </div>
+          </div>
+          <div class="announcement-side-icon"><i class="fas fa-code-branch"></i></div>
+        </div>
+        <div class="announcement-details">
+          <div class="announcement-detail">
+            <i class="fas fa-user-graduate"></i>
+            <div><strong>Desired background</strong><span>Formal specification, verification, software development and analytical problem-solving.</span></div>
+          </div>
+          <div class="announcement-detail">
+            <i class="fas fa-lightbulb"></i>
+            <div><strong>Useful experience</strong><span>Program analysis, model checking, theorem proving, SMT solvers or verification tools.</span></div>
+          </div>
+          <div class="announcement-detail">
+            <i class="fas fa-flask"></i>
+            <div><strong>Research themes</strong><span>Software correctness, program equivalence, formal verification and AI-assisted software engineering.</span></div>
+          </div>
+        </div>
+        <div class="announcement-footer">
+          <div class="announcement-affiliation">
+            <i class="fas fa-university"></i>
+            <span>Department of Computer Science · Ashoka University</span>
+          </div>
+          <a class="announcement-apply"
+             href="mailto:soumyadip.bandyopadhyay@ashoka.edu.in?subject=Interest%20in%20Formal%20Methods%20and%20Software%20Engineering%20Opportunity">
+            <i class="fas fa-envelope"></i> Express Interest
+          </a>
+        </div>
+      </div>
+
+      <div class="announcement-note">
+        <i class="fas fa-info-circle"></i>
+        <div>
+          <strong>How to get in touch</strong>
+          <p>Please email your CV and a brief description of your research interests to
+            <a href="mailto:soumyadip.bandyopadhyay@ashoka.edu.in">soumyadip.bandyopadhyay@ashoka.edu.in</a>.
+          </p>
+        </div>
+      </div>
+
+      <div class="announcement-bottom">
+        <i class="fas fa-bell"></i>
+        <span>New research calls, project announcements and academic updates will appear here.</span>
+      </div>
+    </section>
+
+    <!-- ABOUT ME -->
+    <section id="aboutme">
+      <div class="hero">
+        <img src="sb_PIC.jpg" alt="Dr. Soumyadip Bandyopadhyay" />
+        <div>
+          <h2>Dr. Soumyadip Bandyopadhyay</h2>
+          <p>Assistant Professor · Ashoka University · IIT Kharagpur Ph.D. · Formal Methods &amp; AI</p>
+          <div class="chips">
+            <span class="chip">🔬 Formal Verification</span>
+            <span class="chip">🤖 Neurosymbolic AI</span>
+            <span class="chip">⚙️ Industrial Automation</span>
+            <span class="chip">📐 Software Engineering</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><i class="fas fa-id-badge" style="color:var(--primary-light)"></i> Biography</div>
+        <div class="about-body">
+  <p>Hello! I am <strong>Soumyadip Bandyopadhyay</strong>, currently working as an <strong>Assistant Professor</strong> in the <strong>Department of Computer Science</strong> at <strong>Ashoka University</strong>. My research interests span <em>Formal Methods</em>, <em>Software Engineering</em>, <em>Industrial Automation</em>, and <em>Neurosymbolic AI</em>. My current work focuses on formal verification, AI-assisted software engineering, and building trustworthy AI systems.</p>
+
+  <p>I earned my <strong>Ph.D.</strong> from <strong>IIT Kharagpur</strong>, specializing in <strong>Formal Methods</strong> and <strong>Software Engineering</strong>. My professional journey began with a <strong>Postdoctoral Research Fellowship</strong> at the <strong>Hasso Plattner Institute, Germany</strong>, followed by serving as an <strong>Assistant Professor</strong> at <strong>BITS Pilani, K. K. Birla Goa Campus</strong>. I then joined <strong>NVIDIA</strong> as a <strong>Senior Formal Verification Engineer</strong>, where I worked on <strong>Data Path Verification</strong> using <strong>VC Formal</strong> and <strong>JasperGold</strong>. Subsequently, I worked as a <strong>Research Scientist</strong> at the <strong>ABB Corporate Research Center, India</strong>, conducting research on <strong>PLC program verification</strong>, <strong>validation of Generative AI outputs</strong>, and <strong>LLM-driven software engineering</strong>.</p>
+
+  <p>Outside my professional life, I enjoy following <strong>world politics</strong>, listening to <strong>folk music</strong>, writing <strong>poetry</strong>, and performing <strong>recitations</strong>.</p>
+</div>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><i class="fas fa-address-card" style="color:var(--primary-light)"></i> Contact Information</div>
+        <div class="contact-grid">
+          <div class="ci"><div class="ci-icon"><i class="fas fa-briefcase"></i></div><div><div class="ci-lbl">Position</div><div class="ci-val">Assistant Professor</div></div></div>
+          <div class="ci"><div class="ci-icon"><i class="fas fa-phone"></i></div><div><div class="ci-lbl">Mobile</div><div class="ci-val">+91 8900270263</div></div></div>
+          <div class="ci" style="grid-column: 1 / -1;"><div class="ci-icon"><i class="fas fa-envelope"></i></div><div style="min-width:0;flex:1"><div class="ci-lbl">Official Email</div><div class="ci-val" style="word-break:break-all;white-space:normal;font-size:.75rem"><a href="mailto:soumyadip.bandyopadhyay@ashoka.edu.in">soumyadip.bandyopadhyay@ashoka.edu.in</a></div></div></div>
+          <div class="ci" style="grid-column: 1 / -1;"><div class="ci-icon"><i class="fas fa-envelope-open"></i></div><div style="min-width:0;flex:1"><div class="ci-lbl">Personal Email</div><div class="ci-val" style="word-break:break-all;white-space:normal;font-size:.75rem"><a href="mailto:soumyadipcse@gmail.com">soumyadipcse@gmail.com</a></div></div></div>
+          <div class="ci"><div class="ci-icon"><i class="fas fa-map-marker-alt"></i></div><div><div class="ci-lbl">Location</div><div class="ci-val">India 🇮🇳</div></div></div>
+          <div class="ci"><div class="ci-icon"><i class="fas fa-building"></i></div><div><div class="ci-lbl">Organization</div><div class="ci-val">Ashoka University</div></div></div>
+        </div>
+        <a href="CVSoumyadip.pdf" target="_blank" class="resume-btn"><i class="fas fa-download"></i> Download Resume</a>
+      </div>
+    </section>
+
+    <!-- EDUCATION -->
+    <section id="education">
+      <div class="sh"><div class="sh-icon"><i class="fas fa-graduation-cap"></i></div><h2>Education &amp; Work Experience</h2></div>
+
+      <div class="card">
+        <div class="card-title"><i class="fas fa-university" style="color:var(--primary-light)"></i> Education</div>
+        <div class="edu-card">
+          <div class="edu-badge">Ph.D. · Jan 2009 – Aug 2017</div>
+          <h4>Indian Institute of Technology, Kharagpur</h4>
+          <p>West Bengal, India · CSE · Formal Verification Research Group</p>
+          <p style="margin-top:6px"><strong>Thesis:</strong> Path Based Equivalence Checking of Petri Net Representation of Programs for Translation Validation &nbsp;
+            <a href="sdipPhDThesis.pdf" target="_blank" style="color:var(--primary-light);font-size:.72rem;font-weight:600"><i class="fas fa-external-link-alt"></i> View Thesis</a>
+          </p>
+        </div>
+        <div class="edu-card" style="border-left-color:var(--accent2)">
+          <div class="edu-badge" style="background:#fff7ed;color:#9a3412">B.Tech · Jul 2004 – Aug 2008</div>
+          <h4>West Bengal University of Technology, Kolkata</h4>
+          <p>West Bengal, India · Computer Science and Engineering</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><i class="fas fa-briefcase" style="color:var(--primary-light)"></i> Work Experience</div>
+        <div class="timeline">
+           <div class="ti cur"><div class="ti-org">Ashoka University</div><div class="ti-role">Assistant Professor</div><span class="ti-period"><i class="fas fa-calendar-alt"></i> August 2026 – Present</span></div>
+          <div class="ti"><div class="ti-org">ABB Corporate Research</div><div class="ti-role">Research Scientist</div><span class="ti-period"><i class="fas fa-calendar-alt"></i> July 2023 – July 2026</span></div>
+          <div class="ti"><div class="ti-org">NVIDIA</div><div class="ti-role">Senior Formal Verification Engineer</div><span class="ti-period"><i class="fas fa-calendar-alt"></i> May 2022 – June 2023</span></div>
+          <div class="ti"><div class="ti-org">BITS Pilani K K Birla Goa Campus</div><div class="ti-role">Assistant Professor</div><span class="ti-period"><i class="fas fa-calendar-alt"></i> Dec 2018 – May 2022</span></div>
+          <div class="ti"><div class="ti-org">Hasso Plattner Institute, Germany</div><div class="ti-role">Post-Doctoral Fellow · System Analysis and Modeling Group</div><span class="ti-period"><i class="fas fa-calendar-alt"></i> Aug 2017 – Oct 2018</span></div>
+          <div class="ti"><div class="ti-org">BITS Pilani K K Birla Goa Campus</div><div class="ti-role">Assistant Professor</div><span class="ti-period"><i class="fas fa-calendar-alt"></i> Dec 2016 – July 2017</span></div>
+          <div class="ti"><div class="ti-org">BITS Pilani K K Birla Goa Campus</div><div class="ti-role">Visiting Faculty</div><span class="ti-period"><i class="fas fa-calendar-alt"></i> Sep 2015 – Dec 2016</span></div>
+          <div class="ti"><div class="ti-org">Advance VLSI Lab IIT Kharagpur</div><div class="ti-role">Junior Project Assistant</div><span class="ti-period"><i class="fas fa-calendar-alt"></i> Aug 2008 – Jul 2012</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RESEARCH -->
+    <section id="research">
+      <div class="sh"><div class="sh-icon"><i class="fas fa-flask"></i></div><h2>Research Interests &amp; Projects</h2></div>
+
+      <div class="card">
+        <div class="card-title"><i class="fas fa-lightbulb" style="color:var(--primary-light)"></i> Research Interests</div>
+        <div class="tags">
+          <span class="tag">🔷 Formal Methods</span>
+          <span class="tag">🔷 Program Equivalence</span>
+          <span class="tag">📐 Software Engineering</span>
+          <span class="tag">🤖 Neurosymbolic AI</span>
+          <span class="tag">⚙️ Industrial Automation</span>
+          <span class="tag">🖥️ Data Path Verification</span>
+          <span class="tag">🔧 High-Level Synthesis</span>
+          <span class="tag">📐 Model-Driven Engineering</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><i class="fas fa-industry" style="color:var(--primary-light)"></i> Industrial Projects</div>
+        <div class="proj">
+          <h4><i class="fas fa-robot" style="color:var(--primary-light)"></i> CodeGenAI</h4>
+          <div class="pmeta">
+            <span class="badge b-blue"><a href="https://www.etfa2024.org/" target="_blank" style="color:inherit;text-decoration:none">ETFA 2024</a></span>
+          </div>
+          <ul><li>Generation of control logic using ABB control libraries and notations.</li><li>Generation of test code to improve quality and save FAT efforts.</li><li>Streamlined UI for control engineers to interact with GenAI.</li></ul>
+        </div>
+        <div class="proj">
+          <h4><i class="fas fa-check-double" style="color:var(--primary-light)"></i> GenAI4SamaTulyata</h4>
+          <div class="pmeta"><span class="badge b-purple">FSE 2025 Poster Track</span></div>
+          <ul><li>Tool for equivalence checker for software migration and evolution.</li><li>Model constructor by LLM, verified using formal verification tools.</li><li>LLM hallucination detection via automated reasoning methods.</li></ul>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><i class="fas fa-dollar-sign" style="color:var(--primary-light)"></i> Sponsored &amp; Consultancy Projects</div>
+        <div class="proj"><h4>"APP based learning for Python program"</h4><div class="pmeta"><span class="badge b-green">6th Sense &amp; AGH Advisor</span><span class="badge b-orange">2021–2022</span><span class="badge b-blue">₹15.81L</span></div></div>
+        <div class="proj"><h4>"Modelling and Verification of Bio-Inspired System"</h4><div class="pmeta"><span class="badge b-green">DST BIO-CPS</span><span class="badge b-orange">2020–2022</span><span class="badge b-blue">₹40L</span></div></div>
+        <div class="proj"><h4>"AES: Automated Evaluation Systems for Programming Course"</h4><div class="pmeta"><span class="badge b-green">BITS Pilani</span><span class="badge b-orange">2018–2021</span><span class="badge b-blue">₹2L</span></div></div>
+        <div class="proj"><h4>"SamaTulyata: Automated Evaluation for Programming Course"</h4><div class="pmeta"><span class="badge b-green">TLC BITS Goa</span><span class="badge b-orange">2019–2020</span><span class="badge b-blue">₹1L</span></div></div>
+      </div>
+    </section>
+
+    <!-- PUBLICATIONS -->
+    <section id="researchshowcase">
+      <div class="sh"><div class="sh-icon"><i class="fas fa-book-open"></i></div><h2>Publications</h2></div>
+      <div class="card">
+        <div class="pub-sec"><i class="fas fa-journal-whills" style="color:var(--primary-light)"></i> Journal Publications <span class="cnt">3</span></div>
+        <div class="pub"><span class="pnum">1</span><strong>Soumyadip Bandyopadhyay</strong>, D. Sarkar, C. Mandal, H. Giese, "Translation Validation of Coloured Petri Net Models of Programs on Integers", <strong>Acta Informatica</strong>, Vol.59, Issue:3, pp.725–759.</div>
+        <div class="pub"><span class="pnum">2</span><strong>Soumyadip Bandyopadhyay</strong>, D. Sarkar, C. Mandal, "Equivalence checking of Petri net models using static and dynamic cut-points", <strong>Acta Informatica</strong>, Vol.54, Issue:4, pp.321–381.</div>
+        <div class="pub"><span class="pnum">3</span><strong>Soumyadip Bandyopadhyay</strong>, D. Sarkar, K. Banerjee, C.A. Mandal, K. Raju, "A Path Construction Algorithm for Translation Validation using PRES+ Models", <strong>Parallel Processing Letters</strong>, Vol.26, Issue:2, pp.1–18.</div>
+
+        <div class="pub-sec" style="margin-top:22px"><i class="fas fa-users" style="color:var(--primary-light)"></i> Conference &amp; Workshop Publications <span class="cnt">24</span></div>
+        <div class="pub"><span class="pnum">1</span>A. Mukherjee <strong>Soumyadip Bandyopadhyay</strong> R. Halder and D. Blouin, "Don’t Just Translate: Verify - LLM-Guided Solidity Migration with Semantic Guarantees", <strong>ICSOFT 2026</strong></div>
+        <div class="pub"><span class="pnum">2</span><strong>Soumyadip Bandyopadhyay</strong> and S. Sarkar, "Antarbhukti: Verifying Correctness of PLC Software during System Evolution", <strong>ATVA 2025</strong> <span class="vbadge v-b">Core B</span></div>
+        <div class="pub"><span class="pnum">3</span><strong>Soumyadip Bandyopadhyay</strong> and R. Jetley, "Pn4PLC: Verification of Software Upgrade for PLC Code", <strong>FSE 2025</strong> <span class="vbadge v-astar">Core A★</span></div>
+        <div class="pub"><span class="pnum">4</span>Md T. Alam et al. and <strong>Soumyadip Bandyopadhyay</strong>, "SolGen: Secure Smart Contract Code Generation Using LLMs Via Masked Prompting", <strong>ISEC 2025</strong></div>
+        <div class="pub"><span class="pnum">5</span>H. Koziolek, V. Ashiwal, <strong>Soumyadip Bandyopadhyay</strong> and C.K.R, "Automated Control Logic Test Case Generation using LLMs", <strong>ETFA 2024</strong></div>
+        <div class="pub"><span class="pnum">6</span>R. Mittal, D. Blouin, A. Bhobe and <strong>Soumyadip Bandyopadhyay</strong>, "Solving the Instance Model-View Update Problem in AADL", <strong>MODELS 2022</strong> <span class="vbadge v-a">Core A</span></div>
+        <div class="pub"><span class="pnum">7</span>R. Mittal, D. Blouin, <strong>Soumyadip Bandyopadhyay</strong>, "PNPEq: Verification of Scheduled Conditional Behavior in Embedded Software", <strong>APSEC 2021</strong> <span class="vbadge v-b">Core B</span></div>
+        <div class="pub"><span class="pnum">8</span>R. Mittal, D. Blouin, <strong>Soumyadip Bandyopadhyay</strong>, "Validating Extended Feature Model Configurations using Petri Nets", <strong>Petri Nets Workshop 2021</strong></div>
+        <div class="pub"><span class="pnum">9</span>R. Mittal and <strong>Soumyadip Bandyopadhyay</strong>, "Translation Validation of Scheduled Conditional Behavior using PN", <strong>Petri Nets Workshop 2021</strong></div>
+        <div class="pub"><span class="pnum">10</span>R. Mittal, R. Banerjee, D. Blouin, <strong>Soumyadip Bandyopadhyay</strong>, "Translation Validation of Thread-level Parallelizing Transformations using CPNs", <strong>ICSOFT 2021</strong> 🏆 <em>Best Paper</em> <span class="vbadge v-b">Core B</span></div>
+        <div class="pub"><span class="pnum">11</span>R. Mittal et al. and <strong>Soumyadip Bandyopadhyay</strong>, "Translation Validation of Loop Optimizing Transformations using PN", <strong>Petri Nets Workshop 2020</strong></div>
+        <div class="pub"><span class="pnum">12</span>Shivam, N. Goswami, V. Baths, <strong>Soumyadip Bandyopadhyay</strong>, "AES: Automated Evaluation Systems for Programming Course", <strong>ICSOFT 2019</strong> <span class="vbadge v-b">Core B</span></div>
+        <div class="pub"><span class="pnum">13</span><strong>Soumyadip Bandyopadhyay</strong>, D. Sarkar, C. Mandal, "SamaTulyataOne: A Path Based Equivalence Checker", <strong>ISEC 2019</strong></div>
+        <div class="pub"><span class="pnum">14</span>S. Sarkar, P. Kandelwal, <strong>Soumyadip Bandyopadhyay</strong>, H. Giese, "Analysis of GPGPU Programs for Data-race and Barrier Divergence", <strong>ICSOFT 2018</strong> <span class="vbadge v-b">Core B</span></div>
+        <div class="pub"><span class="pnum">15</span><strong>Soumyadip Bandyopadhyay</strong>, S. Sarkar, D. Sarkar, C. Mandal, "SamaTulyata, An Efficient Path Based Equivalence Checking Tool", <strong>ATVA 2017</strong> <span class="vbadge v-a">Core A</span></div>
+        <div class="pub"><span class="pnum">16</span><strong>Soumyadip Bandyopadhyay</strong>, S. Sarkar, K. Banerjee, "An End-to-End Formal Verifier for Parallel Programs", <strong>ICSOFT 2017</strong> <span class="vbadge v-b">Core B</span></div>
+        <div class="pub"><span class="pnum">17</span><strong>Soumyadip Bandyopadhyay</strong> and K. Banerjee, "PRESGen: A Fully Automatic Equivalence Checker for Optimizing and Parallelizing Transformations", <strong>HPDC Workshop 2017</strong></div>
+        <div class="pub"><span class="pnum">18</span><strong>Soumyadip Bandyopadhyay</strong>, D. Sarkar, C. Mandal, "An efficient path based equivalence checking for PN models", <strong>ISEC 2016</strong></div>
+        <div class="pub"><span class="pnum">19</span><strong>Soumyadip Bandyopadhyay</strong> and K. Banerjee, "Implementing an Efficient Path Based Equivalence Checker for Parallel Programs", <strong>HPDC Workshop 2016</strong></div>
+        <div class="pub"><span class="pnum">20</span>K. Banerjee, <strong>Soumyadip Bandyopadhyay</strong>, S. Sarkar, "Data-Race Detection for End-to-End Semantic Equivalence Checker", <strong>PLDI Workshop 2016</strong></div>
+        <div class="pub"><span class="pnum">21</span><strong>Soumyadip Bandyopadhyay</strong>, D. Sarkar, C. Mandal, "Validating SPARK: High Level Synthesis compiler", <strong>ISVLSI 2015</strong></div>
+        <div class="pub"><span class="pnum">22</span><strong>Soumyadip Bandyopadhyay</strong>, D. Sarkar, C. Mandal, "A Path-Based Equivalence Checking Method for PN Models", <strong>ICSOFT-EA 2015</strong> <span class="vbadge v-b">Core B</span></div>
+        <div class="pub"><span class="pnum">23</span><strong>Soumyadip Bandyopadhyay</strong>, D. Sarkar, C.A. Mandal, "An Efficient Equivalence Checking Method for PN Models", <strong>ICSE 2015</strong> <span class="vbadge v-astar">Core A★</span></div>
+        <div class="pub"><span class="pnum">24</span><strong>Soumyadip Bandyopadhyay</strong>, K. Banerjee, D. Sarkar, C.A. Mandal, "Translation Validation for PRES+ Models via FSMD Equivalence Checker", <strong>VDAT 2012</strong></div>
+
+        <div class="pub-sec" style="margin-top:22px"><i class="fas fa-image" style="color:var(--primary-light)"></i> Poster Publications <span class="cnt">2</span></div>
+        <div class="pub"><span class="pnum">1</span><strong>Soumyadip Bandyopadhyay</strong>, "Behavioural verification using PN models of programs", <strong>POPL 2015</strong> – ACM Student Research Competition</div>
+        <div class="pub"><span class="pnum">2</span><strong>Soumyadip Bandyopadhyay</strong>, D. Sarkar, C.A. Mandal, "Translation Validation using Path-Based Equivalence Checking of PN Models", <strong>WEPL 2015</strong></div>
+
+        <div class="pub-sec" style="margin-top:22px"><i class="fas fa-book" style="color:var(--primary-light)"></i> Book Chapters <span class="cnt">3</span></div>
+        <div class="pub"><span class="pnum">1</span>B. Tekinerdogan, R. Mittal, R. Al-Ali, ..., <strong>Soumyadip Bandyopadhyay</strong>, et al., "A feature-based ontology for cyber physical systems", <strong>Chapter 3, Multi-Paradigm Modelling Approaches for Cyber-Physical, Elsevier</strong>. ISBN: 9780128191064</div>
+        <div class="pub"><span class="pnum">2</span>H. Giese, D. Blouin, R. Al-Ali, ..., <strong>Soumyadip Bandyopadhyay</strong>, et al., "An ontology for multiparadigm modelling", <strong>Chapter 4, Multi-Paradigm Modelling Approaches for Cyber-Physical, Elsevier</strong>. ISBN: 9780128191064</div>
+        <div class="pub"><span class="pnum">3</span>D. Blouin, R. Al-Ali, H. Giese, ..., <strong>Soumyadip Bandyopadhyay</strong>, et al., "An integrated ontology for multi-paradigm modelling for CPS", <strong>Chapter 5, Multi-Paradigm Modelling Approaches for Cyber-Physical, Elsevier</strong>. ISBN: 9780128191064</div>
+
+        <div class="scholar-links">
+          <a href="https://dblp.org/pid/48/8657.html" target="_blank" class="sch-btn btn-dblp"><i class="fas fa-database"></i> DBLP Profile</a>
+          <a href="https://scholar.google.co.in/citations?user=P_crwNgAAAAJ&hl=en" target="_blank" class="sch-btn btn-scholar"><i class="fas fa-graduation-cap"></i> Google Scholar</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- TOOLS & TALKS -->
+    <section id="tools">
+      <div class="sh"><div class="sh-icon"><i class="fas fa-tools"></i></div><h2>Tools &amp; Talks</h2></div>
+
+      <div class="card">
+        <div class="card-title"><i class="fas fa-microphone-alt" style="color:var(--primary-light)"></i> Invited Talks</div>
+        <div class="talk"><div class="tnum">1</div><div class="ttxt">"Behavioural Verification of Software Upgrade and Migration for PLC Code using Petri net based Model" — <strong>FM Update 2024</strong></div></div>
+        <div class="talk"><div class="tnum">2</div><div class="ttxt">"Industrial Application of Equivalence checking of programs" — <strong>RHPL 2024</strong> (co-located with FSTTCS 2023)</div></div>
+        <div class="talk"><div class="tnum">3</div><div class="ttxt">"Equivalence checking of Programs for Translation Validation" — <strong>FM Update 2023</strong></div></div>
+        <div class="talk"><div class="tnum">4</div><div class="ttxt">"Implementing a Path Based Equivalence Checker for Petri net based Models" — <strong>PERR 2022</strong></div></div>
+        <div class="talk"><div class="tnum">5</div><div class="ttxt">"Equivalence checking of Petri net based models of programs" — <strong>Telecom Paris, France 2022</strong></div></div>
+        <div class="talk"><div class="tnum">6</div><div class="ttxt">"Translation Validation of Loop involving Code Optimizing Transformations using PN Models" — <strong>FM Update 2021</strong></div></div>
+        <div class="talk"><div class="tnum">7</div><div class="ttxt">"Translation Validation using CPN Models of Programs" — <strong>CMI 2017</strong></div></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><i class="fas fa-code" style="color:var(--primary-light)"></i> Open Source Tools</div>
+        <div class="tool">
+          <div class="tool-ic"><i class="fas fa-balance-scale"></i></div>
+          <div><a href="https://github.com/soumyadipcsis/SamaTulyata" target="_blank" class="tool-name">SamaTulyata</a><div class="tool-desc">Petri net Based Formal Equivalence Checker for C Programs</div></div>
+          <a href="https://github.com/soumyadipcsis/SamaTulyata" target="_blank" class="gh-btn"><i class="fab fa-github"></i> GitHub</a>
+        </div>
+        <div class="tool">
+          <div class="tool-ic"><i class="fas fa-shield-alt"></i></div>
+          <div><a href="https://github.com/soumyadipcsis/Antarbhukti" target="_blank" class="tool-name">Antarbhukti</a><div class="tool-desc">Software Upgradation Verifier for PLC Programs</div></div>
+          <a href="https://github.com/soumyadipcsis/Antarbhukti" target="_blank" class="gh-btn"><i class="fab fa-github"></i> GitHub</a>
+        </div>
+        <div class="tool">
+          <div class="tool-ic"><i class="fas fa-check-circle"></i></div>
+          <div><a href="https://github.com/soumyadipcsis/autoval" target="_blank" class="tool-name">AutoVal</a><div class="tool-desc">Automated Evaluation Software for Computer Programming Courses</div></div>
+          <a href="https://github.com/soumyadipcsis/autoval" target="_blank" class="gh-btn"><i class="fab fa-github"></i> GitHub</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><i class="fab fa-youtube" style="color:#e63946"></i> Videos</div>
+        <a href="https://www.youtube.com/watch?v=GMYeM2SKdXQ&t=77s" target="_blank" class="vcard">
+          <div class="vthumb"><i class="fab fa-youtube"></i></div>
+          <div class="vinfo"><div class="vtitle">Formal Method Update Meeting 2021</div><div class="vsub">▶ Watch on YouTube</div></div>
+        </a>
+      </div>
+    </section>
+
+    <!-- HONOURS -->
+    <section id="honours">
+      <div class="sh"><div class="sh-icon"><i class="fas fa-trophy"></i></div><h2>Achievements &amp; Professional Activities</h2></div>
+
+      <div class="card">
+        <div class="card-title"><i class="fas fa-award" style="color:var(--gold)"></i> Honours &amp; Awards</div>
+        <div class="award"><div class="award-ic"><i class="fas fa-medal"></i></div><div class="award-txt">Finalist — Process Automation Hackathon 2024</div></div>
+        <div class="award"><div class="award-ic"><i class="fas fa-trophy"></i></div><div class="award-txt">Best Paper Award — ICSOFT 2021</div></div>
+        <div class="award"><div class="award-ic"><i class="fas fa-star"></i></div><div class="award-txt">Selected in 7th Heidelberg Laureate Forum (HLF) — Top 50 Young Researcher in CS</div></div>
+        <div class="award"><div class="award-ic"><i class="fas fa-microscope"></i></div><div class="award-txt">Post-Doctoral Fellowship — Hasso Plattner Institute, Germany, 2017</div></div>
+        <div class="award"><div class="award-ic"><i class="fas fa-flask"></i></div><div class="award-txt">TCS Innovation Lab Research Fellowship, 2012</div></div>
+        <div class="award"><div class="award-ic"><i class="fas fa-globe"></i></div><div class="award-txt">Czech Republic Scholarship, 2007</div></div>
+      </div>
+
+      <div class="act-grid">
+        <div class="act-card">
+          <h4><i class="fas fa-search" style="color:var(--primary-light)"></i> Reviewer</h4>
+          <ul><li>CAV 2014</li><li>EMSOFT 2015</li><li>DAC 2020</li><li>ACM TOSEAM</li><li>IEEE Software</li><li>Acta Informatica</li></ul>
+        </div>
+        <div class="act-card">
+          <h4><i class="fas fa-users-cog" style="color:var(--primary-light)"></i> Program Committee</h4>
+          <ul><li>ISEC 2018–2025</li><li>ICSOFT 2018–2023</li><li>VLSI D 2023-2025</li><li>MPM4CPS 2021–2023 (co-located MODELS)</li><li>ModeVa 2023–2026 (co-located MODELS)</li><li>PERR 2026 (co-located CAV 2026)</li></ul>
+        </div>
+        <div class="act-card">
+          <h4><i class="fas fa-sitemap" style="color:var(--primary-light)"></i> Organizer</h4>
+          <ul>
+            <li>PERR 2022 (co-located CAV 2022)</li>
+            <li>PEQ 2022 (co-located ISEC 2022)</li>
+            <li>SE4AI 2021 (co-located ISEC 2021)</li>
+            <li>SE4AI 2020 (co-located ISEC 2020)</li>
+            <li><a href="https://www.youtube.com/watch?v=HQSDLmUEcBM&list=PLdPHzrRJipiw-lVhZh1BL4UmvFNyM5V1T" target="_blank">CTiCPS 2020 ↗</a></li>
+          </ul>
+        </div>
+        <div class="act-card">
+          <h4><i class="fas fa-id-card" style="color:var(--primary-light)"></i> Memberships</h4>
+          <ul><li> IEEE Member</li><li>ACM Member</li></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- TEACHING -->
+    <section id="teaching">
+      <div class="sh"><div class="sh-icon"><i class="fas fa-chalkboard-teacher"></i></div><h2>Teaching</h2></div>
+
+      <div class="course-hero">
+        <div class="course-icon"><i class="fas fa-desktop"></i></div>
+        <div>
+          <h3>Operating Systems </h3>
+          <p>Lecture slides, and Reading materials.</p>
+          <div class="course-meta"><span>💻 OS APP </span><span>📚 Slides + Reading</span></div>
+        </div>
+      </div>
+
+    
+<a href="Course-Overview.pdf" target="_blank" class="course-info-link">
+    <div class="card">
+        <div class="card-title">
+            <i class="fas fa-info-circle"
+               style="color:var(--primary-light)"></i>
+            Course Information
+            <i class="fas fa-external-link-alt course-link-icon"></i>
+        </div>
+       </div>
+</a>
+
+
+      <div class="card">
+        <div class="card-title"><i class="fas fa-list-ol" style="color:var(--primary-light)"></i> Lecture Materials</div>
+        <div class="week-title">Operating Systems Lecture </div>
+        <div class="lecture-grid">
+          <div class="lecture"><div class="lecture-head"><div class="lecture-num">01</div><div><h4>Introduction to Operating Systems</h4><div class="lecture-date">Lecture 01</div></div></div><p>Introduction to OS concepts and system software.</p><div class="resource-row"><a class="resource-btn slide-btn" href="Lecture-1.pptx" target="_blank"><i class="fas fa-file-pdf"></i> Slides</a><a class="resource-btn read-btn" href="SlideNarration-Lecture-1.pdf" target="_blank"><i class="fas fa-book-reader"></i> Reading Material</a></div></div>
+          <div class="lecture"><div class="lecture-head"><div class="lecture-num">02</div><div><h4>Process abstration </h4><div class="lecture-date">Lecture 02</div></div></div><p>Process Abstraction Introduction.</p><div class="resource-row"><a class="resource-btn slide-btn" href="Lecture-2.2.pptx" target="_blank"><i class="fas fa-file-pdf"></i> Slides</a><a class="resource-btn read-btn" href="SlideNarration-Lecture-2.1.pdf" target="_blank"><i class="fas fa-book-reader"></i> Reading Material</a></div></div>
+          <div class="lecture"><div class="lecture-head"><div class="lecture-num">03</div><div><h4>Process API & System Call</h4><div class="lecture-date">Lecture 03</div></div></div><p>Process creation, execution, termination, process states, and basic process-management commands.</p><div class="resource-row"><a class="resource-btn slide-btn" href="Lecture-2.2.pptx" target="_blank"><i class="fas fa-file-pdf"></i> Slides</a><a class="resource-btn read-btn" href="SlideNarration-Lecture-2.2.pdf" target="_blank"><i class="fas fa-book-reader"></i> Reading Material</a></div></div>
+          <div class="lecture"><div class="lecture-head"><div class="lecture-num">04</div><div><h4>From Trap to CPU Scheduling</h4><div class="lecture-date">Lecture 04</div></div></div><p>Trap Handling, Context Switching, and common CPU scheduling algorithms.</p><div class="resource-row"><a class="resource-btn slide-btn" href="Lecture-3.pptx" target="_blank"><i class="fas fa-file-pdf"></i> Slides</a><a class="resource-btn read-btn" href="SlideNarration-Lecture-3.pdf" target="_blank"><i class="fas fa-book-reader"></i> Reading Material</a></div></div>
+          <div class="lecture"><div class="lecture-head"><div class="lecture-num">05</div><div><h4>IPC</h4><div class="lecture-date">Lecture 05</div></div></div><p>Inter-Process Communication.</p><div class="resource-row"><a class="resource-btn slide-btn" href="Lecture-4.pptx" target="_blank"><i class="fas fa-file-pdf"></i> Slides</a><a class="resource-btn read-btn" href="Lecture-4-Slidenarration.pdf" target="_blank"><i class="fas fa-book-reader"></i> Reading Material</a></div></div>
+          <div class="lecture"><div class="lecture-head"><div class="lecture-num">06</div><div><h4>Virtual Memory and Address Translation</h4><div class="lecture-date">Lecture 06</div></div></div><p>The presentation slides include detailed notes for each slide. </p><div class="resource-row"><a class="resource-btn slide-btn" href="Lecture-5.pptx" target="_blank"><i class="fas fa-file-pdf"></i> Slides</a></div></div>
+          <div class="lecture"><div class="lecture-head"><div class="lecture-num">07</div><div><h4>Memory Management</h4><div class="lecture-date">Lecture 07</div></div></div><p>The presentation slides include detailed notes for each slide.</p><div class="resource-row"><a class="resource-btn slide-btn" href="Lecture-6.pptx" target="_blank"><i class="fas fa-file-pdf"></i> Slides</a></div></div>
+         <div class="lecture"><div class="lecture-head"><div class="lecture-num">08</div><div><h4>Concurrency</h4><div class="lecture-date">Lecture 08</div></div></div><div class="resource-row"><a class="resource-btn slide-btn" href="Lecture-8.pdf" target="_blank"><i class="fas fa-file-pdf"></i> Slides</a></div></div>
+    
+<div class="lecture">
+  <div class="lecture-head">
+    <div class="lecture-num">09</div>
+    <div>
+      <h4>Process Synchronization</h4>
+      <div class="lecture-date">Lecture 09</div>
+    </div>
+  </div>
+
+  <p>Lecture slides, supplementary materials, and reading notes on Lock, Conditional Variables and Semaphore.</p>
+
+  <div class="resource-row">
+    <a class="resource-btn slide-btn" href="Lecture-9.pdf" target="_blank">
+      <i class="fas fa-file-pdf"></i> Slides PDF
+    </a>
+
+    <a class="resource-btn slide-btn" href="Lecture-10.pptx" target="_blank">
+      <i class="fas fa-file-powerpoint"></i> Slides PPT
+    </a>
+
+    <a class="resource-btn read-btn" href="Lecture-9-Narration.pdf" target="_blank">
+      <i class="fas fa-book-reader"></i> Reading Notes
+    </a>
+
+    </div>
+</div>
+
+         
+         
+        </div>
+    </div>
+  
+
+      
+<div class="card">
+  <div class="card-title">
+    <i class="fas fa-folder-open" style="color:var(--primary-light)"></i>
+    Course Resources
+  </div>
+
+   <div class="resource-row">
+    <a class="resource-btn slide-btn"
+       href="https://pages.cs.wisc.edu/~remzi/OSTEP/" target="_blank">
+      <i class="fas fa-file-alt"></i> Text Book
+    </a>
+
+  </div>
+
+
+  <div class="week-title" style="margin-top:20px;">
+    <i class="fas fa-laptop-code"></i>
+    Interactive Learning Applications
+  </div>
+
+  <p>
+    Explore interactive applications developed to support hands-on
+    learning and experimentation in Operating Systems.
+  </p>
+
+  <div class="resource-row">
+    <a class="resource-btn slide-btn"
+       href="https://teaching-os-lab3.streamlit.app/"
+       target="_blank" rel="noopener noreferrer">
+      <i class="fas fa-tasks"></i> CPU Scheduling
+    </a>
+
+    <a class="resource-btn slide-btn"
+       href="https://teaching-os-lab4.streamlit.app/"
+       target="_blank" rel="noopener noreferrer">
+      <i class="fas fa-exchange-alt"></i> IPC
+    </a>
+
+    <a class="resource-btn slide-btn"
+       href="https://semaphore-concurrency.streamlit.app/"
+       target="_blank" rel="noopener noreferrer">
+      <i class="fas fa-code-branch"></i> Concurrency & Semaphore
+    </a>
+  </div>
+</div>
+
+      
+
+
+
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer id="footer">
+    © 2025 Dr. Soumyadip Bandyopadhyay · Ashoka University · All Rights Reserved.
+  </footer>
+
+</div>
+
+<script>
+  const titles = { announcements:'Announcements', aboutme:'About Me', education:'Education & Experience', research:'Research & Projects', researchshowcase:'Publications', tools:'Tools & Talks', honours:'Achievements', teaching:'Teaching' };
+  const menuItems = document.querySelectorAll('.mi');
+  const sections  = document.querySelectorAll('#main section');
+  const tbTitle   = document.getElementById('tb-title');
+
+  menuItems.forEach(item => {
+    item.addEventListener('click', () => {
+      menuItems.forEach(i => i.classList.remove('active'));
+      item.classList.add('active');
+      sections.forEach(s => s.classList.remove('active'));
+      const id = item.getAttribute('data-target');
+      const target = document.getElementById(id);
+      if (target) target.classList.add('active');
+      if (tbTitle) tbTitle.textContent = titles[id] || 'Portfolio';
+      document.getElementById('main').scrollTo({ top:0, behavior:'smooth' });
+    });
+  });
+</script>
+</body>
+</html>
